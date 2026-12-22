@@ -1,0 +1,995 @@
+[
+ {
+  "id": "t",
+  "type": "tab",
+  "label": "Smart Farm"
+ },
+ {
+  "id": "br",
+  "type": "mqtt-broker",
+  "name": "HiveMQ",
+  "broker": "broker.hivemq.com",
+  "port": "1883"
+ },
+ {
+  "id": "tab",
+  "type": "ui_tab",
+  "name": "Smart Farm",
+  "order": 1
+ },
+ {
+  "id": "g1",
+  "type": "ui_group",
+  "name": "Live",
+  "tab": "tab",
+  "order": 1,
+  "width": "6"
+ },
+ {
+  "id": "g2",
+  "type": "ui_group",
+  "name": "Trends",
+  "tab": "tab",
+  "order": 2,
+  "width": "6"
+ },
+ {
+  "id": "g3",
+  "type": "ui_group",
+  "name": "Control",
+  "tab": "tab",
+  "order": 3,
+  "width": "6"
+ },
+ {
+  "id": "in",
+  "type": "mqtt in",
+  "z": "t",
+  "x": 100,
+  "y": 200,
+  "wires": [
+   [
+    "f_temp",
+    "f_hum",
+    "f_soil",
+    "f_soilTemp",
+    "f_light",
+    "f_tank",
+    "f_ph",
+    "f_ec",
+    "f_pump"
+   ]
+  ],
+  "topic": "farm/change-me-7391/node1/data",
+  "qos": "0",
+  "datatype": "json",
+  "broker": "br"
+ },
+ {
+  "id": "f_temp",
+  "type": "function",
+  "z": "t",
+  "x": 300,
+  "y": 40,
+  "wires": [
+   [
+    "g_temp",
+    "c_temp"
+   ]
+  ],
+  "name": "temp",
+  "func": "return {topic:'temp', payload: msg.payload.temp};",
+  "outputs": 1
+ },
+ {
+  "id": "g_temp",
+  "type": "ui_gauge",
+  "z": "t",
+  "x": 500,
+  "y": 40,
+  "wires": [],
+  "group": "g1",
+  "name": "Air temp C",
+  "title": "Air temp C",
+  "label": "",
+  "gtype": "gage",
+  "min": 0,
+  "max": 50,
+  "order": 1,
+  "width": "3",
+  "height": "3",
+  "format": "{{value}}",
+  "colors": [
+   "#00b500",
+   "#e6e600",
+   "#ca3838"
+  ]
+ },
+ {
+  "id": "c_temp",
+  "type": "ui_chart",
+  "z": "t",
+  "x": 700,
+  "y": 40,
+  "wires": [
+   []
+  ],
+  "group": "g2",
+  "name": "Air temp C",
+  "label": "Air temp C",
+  "chartType": "line",
+  "xformat": "HH:mm",
+  "removeOlder": "24",
+  "removeOlderUnit": "3600",
+  "order": 1,
+  "width": "6",
+  "height": "3",
+  "ymin": "0",
+  "ymax": "50",
+  "colors": [
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4"
+  ],
+  "outputs": 1
+ },
+ {
+  "id": "f_hum",
+  "type": "function",
+  "z": "t",
+  "x": 300,
+  "y": 100,
+  "wires": [
+   [
+    "g_hum",
+    "c_hum"
+   ]
+  ],
+  "name": "hum",
+  "func": "return {topic:'hum', payload: msg.payload.hum};",
+  "outputs": 1
+ },
+ {
+  "id": "g_hum",
+  "type": "ui_gauge",
+  "z": "t",
+  "x": 500,
+  "y": 100,
+  "wires": [],
+  "group": "g1",
+  "name": "Humidity %",
+  "title": "Humidity %",
+  "label": "",
+  "gtype": "gage",
+  "min": 0,
+  "max": 100,
+  "order": 2,
+  "width": "3",
+  "height": "3",
+  "format": "{{value}}",
+  "colors": [
+   "#00b500",
+   "#e6e600",
+   "#ca3838"
+  ]
+ },
+ {
+  "id": "c_hum",
+  "type": "ui_chart",
+  "z": "t",
+  "x": 700,
+  "y": 100,
+  "wires": [
+   []
+  ],
+  "group": "g2",
+  "name": "Humidity %",
+  "label": "Humidity %",
+  "chartType": "line",
+  "xformat": "HH:mm",
+  "removeOlder": "24",
+  "removeOlderUnit": "3600",
+  "order": 2,
+  "width": "6",
+  "height": "3",
+  "ymin": "0",
+  "ymax": "100",
+  "colors": [
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4"
+  ],
+  "outputs": 1
+ },
+ {
+  "id": "f_soil",
+  "type": "function",
+  "z": "t",
+  "x": 300,
+  "y": 160,
+  "wires": [
+   [
+    "g_soil",
+    "c_soil"
+   ]
+  ],
+  "name": "soil",
+  "func": "return {topic:'soil', payload: msg.payload.soil};",
+  "outputs": 1
+ },
+ {
+  "id": "g_soil",
+  "type": "ui_gauge",
+  "z": "t",
+  "x": 500,
+  "y": 160,
+  "wires": [],
+  "group": "g1",
+  "name": "Soil moisture %",
+  "title": "Soil moisture %",
+  "label": "",
+  "gtype": "gage",
+  "min": 0,
+  "max": 100,
+  "order": 3,
+  "width": "3",
+  "height": "3",
+  "format": "{{value}}",
+  "colors": [
+   "#00b500",
+   "#e6e600",
+   "#ca3838"
+  ]
+ },
+ {
+  "id": "c_soil",
+  "type": "ui_chart",
+  "z": "t",
+  "x": 700,
+  "y": 160,
+  "wires": [
+   []
+  ],
+  "group": "g2",
+  "name": "Soil moisture %",
+  "label": "Soil moisture %",
+  "chartType": "line",
+  "xformat": "HH:mm",
+  "removeOlder": "24",
+  "removeOlderUnit": "3600",
+  "order": 3,
+  "width": "6",
+  "height": "3",
+  "ymin": "0",
+  "ymax": "100",
+  "colors": [
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4"
+  ],
+  "outputs": 1
+ },
+ {
+  "id": "f_soilTemp",
+  "type": "function",
+  "z": "t",
+  "x": 300,
+  "y": 220,
+  "wires": [
+   [
+    "g_soilTemp",
+    "c_soilTemp"
+   ]
+  ],
+  "name": "soilTemp",
+  "func": "return {topic:'soilTemp', payload: msg.payload.soilTemp};",
+  "outputs": 1
+ },
+ {
+  "id": "g_soilTemp",
+  "type": "ui_gauge",
+  "z": "t",
+  "x": 500,
+  "y": 220,
+  "wires": [],
+  "group": "g1",
+  "name": "Soil temp C",
+  "title": "Soil temp C",
+  "label": "",
+  "gtype": "gage",
+  "min": 0,
+  "max": 50,
+  "order": 4,
+  "width": "3",
+  "height": "3",
+  "format": "{{value}}",
+  "colors": [
+   "#00b500",
+   "#e6e600",
+   "#ca3838"
+  ]
+ },
+ {
+  "id": "c_soilTemp",
+  "type": "ui_chart",
+  "z": "t",
+  "x": 700,
+  "y": 220,
+  "wires": [
+   []
+  ],
+  "group": "g2",
+  "name": "Soil temp C",
+  "label": "Soil temp C",
+  "chartType": "line",
+  "xformat": "HH:mm",
+  "removeOlder": "24",
+  "removeOlderUnit": "3600",
+  "order": 4,
+  "width": "6",
+  "height": "3",
+  "ymin": "0",
+  "ymax": "50",
+  "colors": [
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4"
+  ],
+  "outputs": 1
+ },
+ {
+  "id": "f_light",
+  "type": "function",
+  "z": "t",
+  "x": 300,
+  "y": 280,
+  "wires": [
+   [
+    "g_light",
+    "c_light"
+   ]
+  ],
+  "name": "light",
+  "func": "return {topic:'light', payload: msg.payload.light};",
+  "outputs": 1
+ },
+ {
+  "id": "g_light",
+  "type": "ui_gauge",
+  "z": "t",
+  "x": 500,
+  "y": 280,
+  "wires": [],
+  "group": "g1",
+  "name": "Light %",
+  "title": "Light %",
+  "label": "",
+  "gtype": "gage",
+  "min": 0,
+  "max": 100,
+  "order": 5,
+  "width": "3",
+  "height": "3",
+  "format": "{{value}}",
+  "colors": [
+   "#00b500",
+   "#e6e600",
+   "#ca3838"
+  ]
+ },
+ {
+  "id": "c_light",
+  "type": "ui_chart",
+  "z": "t",
+  "x": 700,
+  "y": 280,
+  "wires": [
+   []
+  ],
+  "group": "g2",
+  "name": "Light %",
+  "label": "Light %",
+  "chartType": "line",
+  "xformat": "HH:mm",
+  "removeOlder": "24",
+  "removeOlderUnit": "3600",
+  "order": 5,
+  "width": "6",
+  "height": "3",
+  "ymin": "0",
+  "ymax": "100",
+  "colors": [
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4"
+  ],
+  "outputs": 1
+ },
+ {
+  "id": "f_tank",
+  "type": "function",
+  "z": "t",
+  "x": 300,
+  "y": 340,
+  "wires": [
+   [
+    "g_tank",
+    "c_tank"
+   ]
+  ],
+  "name": "tank",
+  "func": "return {topic:'tank', payload: msg.payload.tank};",
+  "outputs": 1
+ },
+ {
+  "id": "g_tank",
+  "type": "ui_gauge",
+  "z": "t",
+  "x": 500,
+  "y": 340,
+  "wires": [],
+  "group": "g1",
+  "name": "Tank %",
+  "title": "Tank %",
+  "label": "",
+  "gtype": "gage",
+  "min": 0,
+  "max": 100,
+  "order": 6,
+  "width": "3",
+  "height": "3",
+  "format": "{{value}}",
+  "colors": [
+   "#00b500",
+   "#e6e600",
+   "#ca3838"
+  ]
+ },
+ {
+  "id": "c_tank",
+  "type": "ui_chart",
+  "z": "t",
+  "x": 700,
+  "y": 340,
+  "wires": [
+   []
+  ],
+  "group": "g2",
+  "name": "Tank %",
+  "label": "Tank %",
+  "chartType": "line",
+  "xformat": "HH:mm",
+  "removeOlder": "24",
+  "removeOlderUnit": "3600",
+  "order": 6,
+  "width": "6",
+  "height": "3",
+  "ymin": "0",
+  "ymax": "100",
+  "colors": [
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4"
+  ],
+  "outputs": 1
+ },
+ {
+  "id": "f_ph",
+  "type": "function",
+  "z": "t",
+  "x": 300,
+  "y": 400,
+  "wires": [
+   [
+    "g_ph",
+    "c_ph"
+   ]
+  ],
+  "name": "ph",
+  "func": "return {topic:'ph', payload: msg.payload.ph};",
+  "outputs": 1
+ },
+ {
+  "id": "g_ph",
+  "type": "ui_gauge",
+  "z": "t",
+  "x": 500,
+  "y": 400,
+  "wires": [],
+  "group": "g1",
+  "name": "pH",
+  "title": "pH",
+  "label": "",
+  "gtype": "gage",
+  "min": 0,
+  "max": 14,
+  "order": 7,
+  "width": "3",
+  "height": "3",
+  "format": "{{value}}",
+  "colors": [
+   "#00b500",
+   "#e6e600",
+   "#ca3838"
+  ]
+ },
+ {
+  "id": "c_ph",
+  "type": "ui_chart",
+  "z": "t",
+  "x": 700,
+  "y": 400,
+  "wires": [
+   []
+  ],
+  "group": "g2",
+  "name": "pH",
+  "label": "pH",
+  "chartType": "line",
+  "xformat": "HH:mm",
+  "removeOlder": "24",
+  "removeOlderUnit": "3600",
+  "order": 7,
+  "width": "6",
+  "height": "3",
+  "ymin": "0",
+  "ymax": "14",
+  "colors": [
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4"
+  ],
+  "outputs": 1
+ },
+ {
+  "id": "f_ec",
+  "type": "function",
+  "z": "t",
+  "x": 300,
+  "y": 460,
+  "wires": [
+   [
+    "g_ec",
+    "c_ec"
+   ]
+  ],
+  "name": "ec",
+  "func": "return {topic:'ec', payload: msg.payload.ec};",
+  "outputs": 1
+ },
+ {
+  "id": "g_ec",
+  "type": "ui_gauge",
+  "z": "t",
+  "x": 500,
+  "y": 460,
+  "wires": [],
+  "group": "g1",
+  "name": "EC mS/cm",
+  "title": "EC mS/cm",
+  "label": "",
+  "gtype": "gage",
+  "min": 0,
+  "max": 5,
+  "order": 8,
+  "width": "3",
+  "height": "3",
+  "format": "{{value}}",
+  "colors": [
+   "#00b500",
+   "#e6e600",
+   "#ca3838"
+  ]
+ },
+ {
+  "id": "c_ec",
+  "type": "ui_chart",
+  "z": "t",
+  "x": 700,
+  "y": 460,
+  "wires": [
+   []
+  ],
+  "group": "g2",
+  "name": "EC mS/cm",
+  "label": "EC mS/cm",
+  "chartType": "line",
+  "xformat": "HH:mm",
+  "removeOlder": "24",
+  "removeOlderUnit": "3600",
+  "order": 8,
+  "width": "6",
+  "height": "3",
+  "ymin": "0",
+  "ymax": "5",
+  "colors": [
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4"
+  ],
+  "outputs": 1
+ },
+ {
+  "id": "f_pump",
+  "type": "function",
+  "z": "t",
+  "x": 300,
+  "y": 520,
+  "wires": [
+   [
+    "g_pump",
+    "c_pump"
+   ]
+  ],
+  "name": "pump",
+  "func": "return {topic:'pump', payload: msg.payload.pump};",
+  "outputs": 1
+ },
+ {
+  "id": "g_pump",
+  "type": "ui_gauge",
+  "z": "t",
+  "x": 500,
+  "y": 520,
+  "wires": [],
+  "group": "g1",
+  "name": "Pump state",
+  "title": "Pump state",
+  "label": "",
+  "gtype": "gage",
+  "min": 0,
+  "max": 1,
+  "order": 9,
+  "width": "3",
+  "height": "3",
+  "format": "{{value}}",
+  "colors": [
+   "#00b500",
+   "#e6e600",
+   "#ca3838"
+  ]
+ },
+ {
+  "id": "c_pump",
+  "type": "ui_chart",
+  "z": "t",
+  "x": 700,
+  "y": 520,
+  "wires": [
+   []
+  ],
+  "group": "g2",
+  "name": "Pump state",
+  "label": "Pump state",
+  "chartType": "line",
+  "xformat": "HH:mm",
+  "removeOlder": "24",
+  "removeOlderUnit": "3600",
+  "order": 9,
+  "width": "6",
+  "height": "3",
+  "ymin": "0",
+  "ymax": "1",
+  "colors": [
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4",
+   "#1f77b4"
+  ],
+  "outputs": 1
+ },
+ {
+  "id": "out",
+  "type": "mqtt out",
+  "z": "t",
+  "x": 700,
+  "y": 700,
+  "wires": [],
+  "topic": "",
+  "qos": "0",
+  "retain": "false",
+  "broker": "br"
+ },
+ {
+  "id": "b_pump_ON",
+  "type": "ui_button",
+  "z": "t",
+  "x": 300,
+  "y": 640,
+  "wires": [
+   [
+    "out"
+   ]
+  ],
+  "group": "g3",
+  "name": "pump ON",
+  "label": "pump ON",
+  "order": 1,
+  "width": "2",
+  "height": "1",
+  "payload": "ON",
+  "payloadType": "str",
+  "topic": "farm/change-me-7391/node1/cmd/pump",
+  "topicType": "str"
+ },
+ {
+  "id": "b_pump_OFF",
+  "type": "ui_button",
+  "z": "t",
+  "x": 300,
+  "y": 680,
+  "wires": [
+   [
+    "out"
+   ]
+  ],
+  "group": "g3",
+  "name": "pump OFF",
+  "label": "pump OFF",
+  "order": 2,
+  "width": "2",
+  "height": "1",
+  "payload": "OFF",
+  "payloadType": "str",
+  "topic": "farm/change-me-7391/node1/cmd/pump",
+  "topicType": "str"
+ },
+ {
+  "id": "b_pump_AUTO",
+  "type": "ui_button",
+  "z": "t",
+  "x": 300,
+  "y": 720,
+  "wires": [
+   [
+    "out"
+   ]
+  ],
+  "group": "g3",
+  "name": "pump AUTO",
+  "label": "pump AUTO",
+  "order": 3,
+  "width": "2",
+  "height": "1",
+  "payload": "AUTO",
+  "payloadType": "str",
+  "topic": "farm/change-me-7391/node1/cmd/pump",
+  "topicType": "str"
+ },
+ {
+  "id": "b_fan_ON",
+  "type": "ui_button",
+  "z": "t",
+  "x": 300,
+  "y": 760,
+  "wires": [
+   [
+    "out"
+   ]
+  ],
+  "group": "g3",
+  "name": "fan ON",
+  "label": "fan ON",
+  "order": 4,
+  "width": "2",
+  "height": "1",
+  "payload": "ON",
+  "payloadType": "str",
+  "topic": "farm/change-me-7391/node1/cmd/fan",
+  "topicType": "str"
+ },
+ {
+  "id": "b_fan_OFF",
+  "type": "ui_button",
+  "z": "t",
+  "x": 300,
+  "y": 800,
+  "wires": [
+   [
+    "out"
+   ]
+  ],
+  "group": "g3",
+  "name": "fan OFF",
+  "label": "fan OFF",
+  "order": 5,
+  "width": "2",
+  "height": "1",
+  "payload": "OFF",
+  "payloadType": "str",
+  "topic": "farm/change-me-7391/node1/cmd/fan",
+  "topicType": "str"
+ },
+ {
+  "id": "b_fan_AUTO",
+  "type": "ui_button",
+  "z": "t",
+  "x": 300,
+  "y": 840,
+  "wires": [
+   [
+    "out"
+   ]
+  ],
+  "group": "g3",
+  "name": "fan AUTO",
+  "label": "fan AUTO",
+  "order": 6,
+  "width": "2",
+  "height": "1",
+  "payload": "AUTO",
+  "payloadType": "str",
+  "topic": "farm/change-me-7391/node1/cmd/fan",
+  "topicType": "str"
+ },
+ {
+  "id": "b_light_ON",
+  "type": "ui_button",
+  "z": "t",
+  "x": 300,
+  "y": 880,
+  "wires": [
+   [
+    "out"
+   ]
+  ],
+  "group": "g3",
+  "name": "light ON",
+  "label": "light ON",
+  "order": 7,
+  "width": "2",
+  "height": "1",
+  "payload": "ON",
+  "payloadType": "str",
+  "topic": "farm/change-me-7391/node1/cmd/light",
+  "topicType": "str"
+ },
+ {
+  "id": "b_light_OFF",
+  "type": "ui_button",
+  "z": "t",
+  "x": 300,
+  "y": 920,
+  "wires": [
+   [
+    "out"
+   ]
+  ],
+  "group": "g3",
+  "name": "light OFF",
+  "label": "light OFF",
+  "order": 8,
+  "width": "2",
+  "height": "1",
+  "payload": "OFF",
+  "payloadType": "str",
+  "topic": "farm/change-me-7391/node1/cmd/light",
+  "topicType": "str"
+ },
+ {
+  "id": "b_light_AUTO",
+  "type": "ui_button",
+  "z": "t",
+  "x": 300,
+  "y": 960,
+  "wires": [
+   [
+    "out"
+   ]
+  ],
+  "group": "g3",
+  "name": "light AUTO",
+  "label": "light AUTO",
+  "order": 9,
+  "width": "2",
+  "height": "1",
+  "payload": "AUTO",
+  "payloadType": "str",
+  "topic": "farm/change-me-7391/node1/cmd/light",
+  "topicType": "str"
+ },
+ {
+  "id": "tick",
+  "type": "inject",
+  "z": "t",
+  "x": 100,
+  "y": 1050,
+  "wires": [
+   [
+    "http"
+   ]
+  ],
+  "repeat": "900",
+  "once": true,
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "payload": "",
+  "payloadType": "date"
+ },
+ {
+  "id": "http",
+  "type": "http request",
+  "z": "t",
+  "x": 300,
+  "y": 1050,
+  "wires": [
+   [
+    "rain"
+   ]
+  ],
+  "method": "GET",
+  "ret": "obj",
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=YOUR_LAT&longitude=YOUR_LON&hourly=precipitation_probability&forecast_hours=6"
+ },
+ {
+  "id": "rain",
+  "type": "function",
+  "z": "t",
+  "x": 500,
+  "y": 1050,
+  "wires": [
+   [
+    "out"
+   ]
+  ],
+  "name": "rain likely?",
+  "outputs": 1,
+  "func": "const p = msg.payload?.hourly?.precipitation_probability;\nif (!p) return null;\nreturn {topic:'farm/change-me-7391/node1/cmd/rain', payload: Math.max(...p) >= 60 ? '1' : '0'};"
+ }
+]

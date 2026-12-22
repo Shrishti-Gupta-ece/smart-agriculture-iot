@@ -1,0 +1,436 @@
+{
+ "version": 1,
+ "author": "smart-agri",
+ "editor": "wokwi",
+ "parts": [
+  {
+   "type": "board-esp32-devkit-c-v4",
+   "id": "esp",
+   "left": 0,
+   "top": 0,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "soil",
+   "left": -260,
+   "top": -150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "ph",
+   "left": -260,
+   "top": 0,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "ec",
+   "left": -260,
+   "top": 150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-photoresistor-sensor",
+   "id": "ldr",
+   "left": -280,
+   "top": 280,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-dht22",
+   "id": "dht",
+   "left": -100,
+   "top": -190,
+   "attrs": {}
+  },
+  {
+   "type": "board-ds18b20",
+   "id": "ds",
+   "left": 30,
+   "top": -180,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "rp",
+   "left": 120,
+   "top": -90,
+   "attrs": {
+    "value": "4700"
+   }
+  },
+  {
+   "type": "wokwi-hc-sr04",
+   "id": "tank",
+   "left": 190,
+   "top": -200,
+   "attrs": {
+    "distance": "20"
+   }
+  },
+  {
+   "type": "wokwi-relay-module",
+   "id": "pump",
+   "left": 200,
+   "top": -50,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "pumpR",
+   "left": 370,
+   "top": -50,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "pumpL",
+   "left": 460,
+   "top": -50,
+   "attrs": {
+    "color": "blue",
+    "label": "PUMP"
+   }
+  },
+  {
+   "type": "wokwi-relay-module",
+   "id": "fan",
+   "left": 200,
+   "top": 90,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "fanR",
+   "left": 370,
+   "top": 90,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "fanL",
+   "left": 460,
+   "top": 90,
+   "attrs": {
+    "color": "green",
+    "label": "FAN"
+   }
+  },
+  {
+   "type": "wokwi-relay-module",
+   "id": "lamp",
+   "left": 200,
+   "top": 230,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "lampR",
+   "left": 370,
+   "top": 230,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "lampL",
+   "left": 460,
+   "top": 230,
+   "attrs": {
+    "color": "yellow",
+    "label": "LAMP"
+   }
+  }
+ ],
+ "connections": [
+  [
+   "soil:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "soil:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "soil:SIG",
+   "esp:34",
+   "green",
+   []
+  ],
+  [
+   "ph:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "ph:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "ph:SIG",
+   "esp:32",
+   "green",
+   []
+  ],
+  [
+   "ec:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "ec:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "ec:SIG",
+   "esp:33",
+   "green",
+   []
+  ],
+  [
+   "ldr:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "ldr:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "ldr:AO",
+   "esp:35",
+   "green",
+   []
+  ],
+  [
+   "dht:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "dht:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "dht:SDA",
+   "esp:4",
+   "green",
+   []
+  ],
+  [
+   "ds:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "ds:GND",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "ds:DQ",
+   "esp:5",
+   "green",
+   []
+  ],
+  [
+   "rp:1",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "rp:2",
+   "esp:5",
+   "green",
+   []
+  ],
+  [
+   "tank:VCC",
+   "esp:5V",
+   "red",
+   []
+  ],
+  [
+   "tank:GND",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "tank:TRIG",
+   "esp:18",
+   "green",
+   []
+  ],
+  [
+   "tank:ECHO",
+   "esp:19",
+   "green",
+   []
+  ],
+  [
+   "pump:VCC",
+   "esp:5V",
+   "red",
+   []
+  ],
+  [
+   "pump:GND",
+   "esp:GND.3",
+   "black",
+   []
+  ],
+  [
+   "pump:IN",
+   "esp:25",
+   "green",
+   []
+  ],
+  [
+   "pump:COM",
+   "esp:5V",
+   "red",
+   []
+  ],
+  [
+   "pump:NO",
+   "pumpR:1",
+   "blue",
+   []
+  ],
+  [
+   "pumpR:2",
+   "pumpL:A",
+   "blue",
+   []
+  ],
+  [
+   "pumpL:C",
+   "esp:GND.3",
+   "black",
+   []
+  ],
+  [
+   "fan:VCC",
+   "esp:5V",
+   "red",
+   []
+  ],
+  [
+   "fan:GND",
+   "esp:GND.3",
+   "black",
+   []
+  ],
+  [
+   "fan:IN",
+   "esp:26",
+   "green",
+   []
+  ],
+  [
+   "fan:COM",
+   "esp:5V",
+   "red",
+   []
+  ],
+  [
+   "fan:NO",
+   "fanR:1",
+   "green",
+   []
+  ],
+  [
+   "fanR:2",
+   "fanL:A",
+   "green",
+   []
+  ],
+  [
+   "fanL:C",
+   "esp:GND.3",
+   "black",
+   []
+  ],
+  [
+   "lamp:VCC",
+   "esp:5V",
+   "red",
+   []
+  ],
+  [
+   "lamp:GND",
+   "esp:GND.3",
+   "black",
+   []
+  ],
+  [
+   "lamp:IN",
+   "esp:27",
+   "green",
+   []
+  ],
+  [
+   "lamp:COM",
+   "esp:5V",
+   "red",
+   []
+  ],
+  [
+   "lamp:NO",
+   "lampR:1",
+   "yellow",
+   []
+  ],
+  [
+   "lampR:2",
+   "lampL:A",
+   "yellow",
+   []
+  ],
+  [
+   "lampL:C",
+   "esp:GND.3",
+   "black",
+   []
+  ],
+  [
+   "esp:TX",
+   "$serialMonitor:RX",
+   "",
+   []
+  ],
+  [
+   "esp:RX",
+   "$serialMonitor:TX",
+   "",
+   []
+  ]
+ ]
+}
